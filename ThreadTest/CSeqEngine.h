@@ -11,6 +11,12 @@
 #else
 #pragma comment(lib, "C:/Program Files (x86)/EzSoftware UC/AXL(Library)/Library/32Bit/AXL.lib")
 #endif
+
+#define ZPOS        -1000
+#define VELOCITY    200
+#define ACCEL       200
+#define DECEL       200
+
 // 기존에 쓰시던 것 그대로 사용
 constexpr UINT WM_APP_SEQ_UPDATE = WM_APP + 1;
 constexpr UINT WM_APP_SEQ_DONE = WM_APP + 2;
@@ -65,3 +71,26 @@ private:
     HWND              m_hWnd = nullptr;
     std::atomic_bool& m_stop;
 };
+
+// ++====================================================================
+// >> RunCompressionTest();
+//	  0. 초기 위치 이동 ( Home ) 
+//	  1. Z - 위치이동 (ActPos기준 시퀀스)
+//			a) Stop 
+//			b) ReadGetActPos
+//			c) SetCmdPos( 현재위치 ) 
+//			d) 위치구동
+//			e) InMotion
+    // 세팅은 버튼으로 진행<<< 이때 Lock이 걸리든 뭐든 진행 해야함
+
+//	  3. 토크(정방향)구동
+//			a) TorqueStart 정방향
+//			b) TorqueStop 토크가 몇이상일때 3초간 유지
+//				(-Limit 이 해당 토크보다 커야함)
+//				(
+//    4. 토크(역방향)구동
+//			a) TorqueStart 역방향
+//			b) rpm에 따른 위치값 도출하여 정지
+//	  5. 위치구동
+//			Z - 위치구동 시퀀스를 적용하여 7천까지 도착
+// ======================================================================

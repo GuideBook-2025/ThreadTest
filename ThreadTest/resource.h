@@ -9,8 +9,9 @@
 #define IDR_MAINFRAME                   128
 #define IDC_BTN_START                   1000
 #define IDC_BTN_STOP                    1001
-#define IDC_EDIT1                       1002
 #define IDC_EDIT_TICK                   1002
+#define IDC_BTN_START2                  1003
+#define IDC_BTN_HOME_START              1003
 
 // Next default values for new objects
 // 

@@ -94,6 +94,7 @@ BEGIN_MESSAGE_MAP(CThreadTestDlg, CDialogEx)
 	ON_MESSAGE(WM_APP_SEQ_DONE, &CThreadTestDlg::OnSeqDone)
 	ON_MESSAGE(WM_APP_SEQ_FAIL, &CThreadTestDlg::OnSeqFail)
 	ON_WM_TIMER()
+	ON_BN_CLICKED(IDC_BTN_HOME_START, &CThreadTestDlg::OnBnClickedBtnHomeStart)
 END_MESSAGE_MAP()
 
 
@@ -289,3 +290,10 @@ void CThreadTestDlg::OnTimer(UINT_PTR nIDEvent)
 	CDialogEx::OnTimer(nIDEvent);
 }
 
+
+void CThreadTestDlg::OnBnClickedBtnHomeStart()
+{
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	
+
+}

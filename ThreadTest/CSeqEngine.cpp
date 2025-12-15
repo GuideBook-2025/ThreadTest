@@ -22,20 +22,42 @@ void CSeqEngine::PostFail(SeqState st, long code)
 // ====== TODO 자리(현재는 더미) ======
 bool CSeqEngine::IssueMove1(const Params& p)
 {
-    AxmMoveStartPos(p.axis, 1000,500,500,500);
-    IsMotionDone(p);
-    TRACE(_T("\n\n 구동완료 [1]... \n\n"));
-    return true; 
+    long lHmDir = 1;
+    DWORD uHmsig = 4;
+    DWORD uZphas = 0;
+    double dHClrTim = 2000.0, dHOffset = 0.0;
+    AxmHomeSetMethod(0, lHmDir, uHmsig, uZphas, dHClrTim, dHOffset);
+    AxmHomeSetVel(0, 2000, 1000, 200, 50, 20000, 5000);
+    AxmHomeSetStart(0);
+
+    CString str = "HomeSearch 완료";
+    AfxMessageBox(str);
+    TRACE(_T("\n\n Home 완료 [1]... \n\n"));
+
+    return true;
 }
 
 bool CSeqEngine::IssueMove2(const Params& p)
 {
-    AxmMoveStartPos(p.axis, 2000, 500, 500, 500);
+    double dGetActPos;
+    double dSetCmdPos;
+
+    AxmMoveStartPos(p.axis, ZPOS, VELOCITY, ACCEL, DECEL);
     IsMotionDone(p);
-    TRACE(_T("\n\n 구동완료 [2]... \n\n"));
+    AxmStatusGetActPos(p.axis, &dGetActPos);
+    dSetCmdPos = dGetActPos;
+    AxmStatusSetCmdPos(p.axis, dSetCmdPos);
+
+    CString str = "Position 이동완료";
+    AfxMessageBox(str);
+    TRACE(_T("\n\n Position 이동완료 [2]... \n\n"));
     return true;
 }
-bool CSeqEngine::IssueMove3(const Params& p) { return true; }
+bool CSeqEngine::IssueMove3(const Params& p)
+{
+        
+    return true; 
+}
 bool CSeqEngine::IssueMove4(const Params& p) { return true; }
 bool CSeqEngine::IssueMove5(const Params& p) { return true; }
 bool CSeqEngine::IsMotionDone(const Params& p)
